@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 //import HomeView from '@/views/HomeView.vue'
 
@@ -19,6 +20,11 @@ const router = createRouter({
       path: '/projects/:id',
       name: 'single-project',
       component: () => import('@/views/SingleProjectView.vue'),
+    },
+    {
+      path: '/:catchAll(.*)*', //catch all unmatched routes
+      name: 'NotFound',
+      component: h('p', { style: 'color: red;' }, '404 - Page Not Found'),
     },
   ],
 })
