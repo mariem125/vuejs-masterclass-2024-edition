@@ -5,15 +5,15 @@ import type { ColumnDef } from '@tanstack/vue-table'
 import { RouterLink } from 'vue-router'
 
 const projects = ref<Tables<'projects'>[] | null>(null)
-;(async () => {
+const getProjects = async () => {
   const { data, error } = await supabase.from('projects').select()
 
   if (error) console.log(error)
 
   projects.value = data
+}
 
-  console.log('projects: ', projects.value)
-})()
+await getProjects()
 
 const columns: ColumnDef<Tables<'projects'>>[] = [
   {
@@ -24,18 +24,18 @@ const columns: ColumnDef<Tables<'projects'>>[] = [
         RouterLink,
         {
           to: `/projects/${row.original.slug}`,
-          class: 'text-left font-medium hover:bg-muted block w-full',
+          class: 'text-left font-medium hover:bg-muted block w-full'
         },
-        () => row.getValue('name'),
+        () => row.getValue('name')
       )
-    },
+    }
   },
   {
     accessorKey: 'status',
     header: () => h('div', { class: 'text-left' }, 'Status'),
     cell: ({ row }) => {
       return h('div', { class: 'text-left font-medium' }, row.getValue('status'))
-    },
+    }
   },
   {
     accessorKey: 'collaborators',
@@ -44,10 +44,10 @@ const columns: ColumnDef<Tables<'projects'>>[] = [
       return h(
         'div',
         { class: 'text-left font-medium' },
-        JSON.stringify(row.getValue('collaborators')),
+        JSON.stringify(row.getValue('collaborators'))
       )
-    },
-  },
+    }
+  }
 ]
 </script>
 
