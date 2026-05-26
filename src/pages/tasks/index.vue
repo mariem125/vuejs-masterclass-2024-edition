@@ -1,19 +1,9 @@
 <script setup lang="ts">
-import { supabase } from '@/lib/supabaseClient'
 import type { ColumnDef } from '@tanstack/vue-table'
 import { RouterLink } from 'vue-router'
-import type { QueryData } from '@supabase/supabase-js'
-
+import { tasksWithProjectsQuery } from '@/utils/supaQueries'
+import type { TasksWithProjectsQuery } from '@/utils/supaQueries'
 usePgeStore().pageData.title = 'My Tasks'
-
-const tasksWithProjectsQuery = supabase.from('tasks').select(`
-  *,
-  projects (
-  id, name, slug
-  )
-  `)
-
-type TasksWithProjectsQuery = QueryData<typeof tasksWithProjectsQuery>
 
 const tasks = ref<TasksWithProjectsQuery | null>(null)
 const getTasks = async () => {
