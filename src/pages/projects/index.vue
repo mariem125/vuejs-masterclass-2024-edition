@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import type { ColumnDef } from '@tanstack/vue-table'
-import { RouterLink } from 'vue-router'
 import { projectsQuery } from '@/utils/supaQueries'
+import { columns } from '@/utils/tableColumns/projectsColumns'
 import type { Projects } from '@/utils/supaQueries'
 
-usePgeStore().pageData.title = 'Projects'
+usePageStore().pageData.title = 'Projects'
 
 const projects = ref<Projects | null>(null)
 const getProjects = async () => {
@@ -16,41 +15,6 @@ const getProjects = async () => {
 }
 
 await getProjects()
-
-const columns: ColumnDef<Projects[0]>[] = [
-  {
-    accessorKey: 'name',
-    header: () => h('div', { class: 'text-left' }, 'Name'),
-    cell: ({ row }) => {
-      return h(
-        RouterLink,
-        {
-          to: `/projects/${row.original.slug}`,
-          class: 'text-left font-medium hover:bg-muted block w-full',
-        },
-        () => row.getValue('name'),
-      )
-    },
-  },
-  {
-    accessorKey: 'status',
-    header: () => h('div', { class: 'text-left' }, 'Status'),
-    cell: ({ row }) => {
-      return h('div', { class: 'text-left font-medium' }, row.getValue('status'))
-    },
-  },
-  {
-    accessorKey: 'collaborators',
-    header: () => h('div', { class: 'text-left' }, 'Collaborators'),
-    cell: ({ row }) => {
-      return h(
-        'div',
-        { class: 'text-left font-medium' },
-        JSON.stringify(row.getValue('collaborators')),
-      )
-    },
-  },
-]
 </script>
 
 <template>

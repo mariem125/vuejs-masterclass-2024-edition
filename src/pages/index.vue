@@ -1,5 +1,5 @@
 <script setup lang="ts">
-usePgeStore().pageData.title = 'HomePage'
+usePageStore().pageData.title = 'HomePage'
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-export const usePgeStore = defineStore('page-store', () => {
+export const usePageStore = defineStore('page-store', () => {
   const pageData = ref({
     title: '',
   })
@@ -9,5 +9,5 @@ export const usePgeStore = defineStore('page-store', () => {
 })
 
 if (import.meta.hot) {
-  import.meta.hot.accept(acceptHMRUpdate(usePgeStore, import.meta.hot))
+  import.meta.hot.accept(acceptHMRUpdate(usePageStore, import.meta.hot))
 }
